@@ -1,13 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Path of Exile Mac DX12 Config｜POE / POE2 設定檔</title>
-  <meta name="description" content="提供 Path of Exile 與 Path of Exile 2 在 macOS Apple Silicon 使用 Windows Client 時可套用的 DirectX 12 production_Config.ini 設定檔。">
+  <meta name="description" content="提供 Path of Exile 與 Path of Exile 2 在 macOS Apple Silicon 使用 Windows Client 時可套用的 DirectX 12 production_Config.ini 設定檔，並整理 PoE Wiki 的 Mac 安裝重點。">
   <link rel="canonical" href="https://poe-mac.jakeuj.com/">
   <meta property="og:title" content="Path of Exile Mac DX12 Config｜POE / POE2 設定檔">
-  <meta property="og:description" content="提供 Path of Exile 與 Path of Exile 2 在 macOS Apple Silicon 使用 Windows Client 時可套用的 DirectX 12 production_Config.ini 設定檔。">
+  <meta property="og:description" content="提供 Path of Exile 與 Path of Exile 2 在 macOS Apple Silicon 使用 Windows Client 時可套用的 DirectX 12 production_Config.ini 設定檔，並整理 PoE Wiki 的 Mac 安裝重點。">
   <meta property="og:url" content="https://poe-mac.jakeuj.com/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
@@ -130,6 +130,36 @@
       letter-spacing: 0;
     }
 
+    .guide-list {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .guide-list li {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .guide-list li:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .guide-list h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .guide-list p {
+      margin: 0;
+      color: var(--muted);
+    }
+
     dl {
       display: grid;
       gap: 10px;
@@ -202,6 +232,15 @@
       color: var(--muted);
     }
 
+    .reference-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .reference-list li + li {
+      margin-top: 8px;
+    }
+
     footer {
       margin-top: 32px;
       color: var(--muted);
@@ -233,8 +272,8 @@
     <header>
       <p class="eyebrow">POE Mac DX12 Config</p>
       <h1>Path of Exile 與 POE2 的 macOS DX12 設定檔</h1>
-      <p class="lead">提供 Apple Silicon Mac 使用 Windows Client 時可套用的 DirectX 12 設定檔範本，對應 Path of Exile 與 Path of Exile 2 的 production config 檔案。</p>
-      <div class="actions" aria-label="下載設定檔">
+      <p class="lead">提供 Apple Silicon Mac 使用 Windows Client 時可套用的 DirectX 12 設定檔範本，並整理 PoE Wiki 的 Mac 安裝重點，協助排查 renderer 設定造成的黑畫面或閃退。</p>
+      <div class="actions" role="group" aria-label="下載設定檔">
         <a class="button primary" href="production_Config.ini">下載 POE1 設定檔</a>
         <a class="button" href="poe2_production_Config.ini">下載 POE2 設定檔</a>
       </div>
@@ -294,9 +333,35 @@
         <p class="note">此範本主要處理 DX12 renderer 設定；遊戲啟動後可能會重新產生部分個人化設定。</p>
       </section>
 
+      <section aria-labelledby="windows-client-title">
+        <h2 id="windows-client-title">Mac 使用 Windows Client 重點</h2>
+        <ul class="guide-list">
+          <li>
+            <h3>適用情境</h3>
+            <p>POE1 的 macOS standalone 與 Steam client 已恢復可用，但 Windows client 仍是不受 FPS cap 限制的選項；POE2 在 Mac 上目前仍以 Windows client 方案為主要路線。</p>
+          </li>
+          <li>
+            <h3>安裝方案</h3>
+            <p>Sikarugir 是免費方案，CrossOver 是 GUI 較友善的付費方案並提供試用期；低階 Mac、記憶體不足或不想在本機執行遊戲時，可考慮 GeForce Now。</p>
+          </li>
+          <li>
+            <h3>系統需求</h3>
+            <p>Apple Silicon 建議使用 macOS Sonoma 14 以上、至少 16GB 記憶體，Pro 等級以上晶片會比較穩。Intel Mac 不使用 DX12 / D3DMetal，renderer 設定應改走 <code>Vulkan</code>。</p>
+          </li>
+          <li>
+            <h3>設定檔重點</h3>
+            <p>Apple Silicon 上，POE1 的 <code>production_Config.ini</code> 需要 <code>device_type=DirectX12</code>，POE2 則需要 <code>renderer_type=DirectX12</code>。若開啟後黑畫面、閃退或無法啟動，通常先檢查 <code>[DISPLAY]</code> 區段是否能被遊戲正確讀取。</p>
+          </li>
+        </ul>
+        <p class="note">以上為 PoE Wiki 指南的繁中實用整理，原文最後更新日期為 2026-02-03。</p>
+      </section>
+
       <section aria-labelledby="reference-title">
         <h2 id="reference-title">參考連結</h2>
-        <p>相關背景與用途可參考 <a href="https://www.poewiki.net/wiki/Guide%3APath_of_Exile_on_Mac_using_Windows_Client" rel="noreferrer">PoE Wiki：Path of Exile on Mac using Windows Client</a>。</p>
+        <ul class="reference-list">
+          <li>相關背景與用途可參考 <a href="https://www.poewiki.net/wiki/Guide%3APath_of_Exile_on_Mac_using_Windows_Client" rel="noreferrer">PoE Wiki：Path of Exile on Mac using Windows Client</a>。</li>
+          <li>PoE Wiki 文字內容採 <a href="https://www.poewiki.net/wiki/Path_of_Exile_Wiki%3ACopyrights" rel="noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported</a> 授權；本頁為繁中整理改寫，並保留原文出處。</li>
+        </ul>
       </section>
     </main>
 
@@ -306,4 +371,3 @@
   </div>
 </body>
 </html>
-
