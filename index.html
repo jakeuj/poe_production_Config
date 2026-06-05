@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Path of Exile Mac DX12 Config｜POE / POE2 設定檔</title>
+  <meta name="description" content="提供 Path of Exile 與 Path of Exile 2 在 macOS Apple Silicon 使用 Windows Client 時可套用的 DirectX 12 production_Config.ini 設定檔。">
+  <link rel="canonical" href="https://poe-mac.jakeuj.com/">
+  <meta property="og:title" content="Path of Exile Mac DX12 Config｜POE / POE2 設定檔">
+  <meta property="og:description" content="提供 Path of Exile 與 Path of Exile 2 在 macOS Apple Silicon 使用 Windows Client 時可套用的 DirectX 12 production_Config.ini 設定檔。">
+  <meta property="og:url" content="https://poe-mac.jakeuj.com/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7f9;
+      --text: #1c222b;
+      --muted: #586273;
+      --panel: #ffffff;
+      --border: #d8dde6;
+      --accent: #b42f2f;
+      --accent-strong: #822020;
+      --code-bg: #eef1f5;
+      --shadow: 0 16px 40px rgba(25, 32, 44, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111418;
+        --text: #eef1f5;
+        --muted: #a9b1bd;
+        --panel: #1a1f27;
+        --border: #303743;
+        --accent: #ff746b;
+        --accent-strong: #ff9a94;
+        --code-bg: #252b34;
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .shell {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 44px 0 56px;
+    }
+
+    header {
+      display: grid;
+      gap: 18px;
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 0;
+      font-size: clamp(2.25rem, 7vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    main {
+      display: grid;
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    section {
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .config {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--panel), var(--bg) 34%);
+    }
+
+    .config h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: 0;
+    }
+
+    dl {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+
+    dt {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    code {
+      display: inline-block;
+      max-width: 100%;
+      padding: 2px 6px;
+      overflow-wrap: anywhere;
+      border-radius: 5px;
+      background: var(--code-bg);
+      color: var(--text);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 1.35rem;
+    }
+
+    .steps li + li {
+      margin-top: 8px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 7px;
+      color: var(--accent-strong);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 24px, 1080px);
+        padding-top: 24px;
+      }
+
+      header {
+        padding-top: 28px;
+      }
+
+      section {
+        padding: 22px;
+      }
+
+      .config-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <p class="eyebrow">POE Mac DX12 Config</p>
+      <h1>Path of Exile 與 POE2 的 macOS DX12 設定檔</h1>
+      <p class="lead">提供 Apple Silicon Mac 使用 Windows Client 時可套用的 DirectX 12 設定檔範本，對應 Path of Exile 與 Path of Exile 2 的 production config 檔案。</p>
+      <div class="actions" aria-label="下載設定檔">
+        <a class="button primary" href="production_Config.ini">下載 POE1 設定檔</a>
+        <a class="button" href="poe2_production_Config.ini">下載 POE2 設定檔</a>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="configs-title">
+        <h2 id="configs-title">設定檔對照</h2>
+        <div class="config-grid">
+          <article class="config">
+            <h3>Path of Exile</h3>
+            <dl>
+              <div>
+                <dt>Repo 檔案</dt>
+                <dd><code>production_Config.ini</code></dd>
+              </div>
+              <div>
+                <dt>放置位置</dt>
+                <dd><code>/Users/jakeuj/Documents/My Games/Path of Exile/production_Config.ini</code></dd>
+              </div>
+              <div>
+                <dt>DX12 關鍵設定</dt>
+                <dd><code>device_type=DirectX12</code></dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="config">
+            <h3>Path of Exile 2</h3>
+            <dl>
+              <div>
+                <dt>Repo 檔案</dt>
+                <dd><code>poe2_production_Config.ini</code></dd>
+              </div>
+              <div>
+                <dt>放置位置</dt>
+                <dd><code>/Users/jakeuj/Documents/My Games/Path of Exile 2/poe2_production_Config.ini</code></dd>
+              </div>
+              <div>
+                <dt>DX12 關鍵設定</dt>
+                <dd><code>renderer_type=DirectX12</code></dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="usage-title">
+        <h2 id="usage-title">使用方式</h2>
+        <ol class="steps">
+          <li>關閉 Path of Exile 或 Path of Exile 2。</li>
+          <li>到對應的 <code>Documents/My Games</code> 路徑找到原本設定檔。</li>
+          <li>先備份原本的 <code>.ini</code> 檔案。</li>
+          <li>下載此頁對應設定檔，覆蓋到指定位置。</li>
+          <li>重新啟動遊戲，再依照自己的環境調整解析度、音效或其他個人設定。</li>
+        </ol>
+        <p class="note">此範本主要處理 DX12 renderer 設定；遊戲啟動後可能會重新產生部分個人化設定。</p>
+      </section>
+
+      <section aria-labelledby="reference-title">
+        <h2 id="reference-title">參考連結</h2>
+        <p>相關背景與用途可參考 <a href="https://www.poewiki.net/wiki/Guide%3APath_of_Exile_on_Mac_using_Windows_Client" rel="noreferrer">PoE Wiki：Path of Exile on Mac using Windows Client</a>。</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Custom domain: <code>poe-mac.jakeuj.com</code></p>
+    </footer>
+  </div>
+</body>
+</html>
+
