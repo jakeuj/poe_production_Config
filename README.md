@@ -25,7 +25,7 @@
 
 - [Path of Exile DX12 設定檔](production_Config.ini)
 - [Path of Exile 2 DX12 設定檔](poe2_production_Config.ini)
-- [GitHub Pages 首頁](https://poe-mac.jakeuj.com/)
+- [GitHub Pages 首頁](https://jakeuj.com/poe-mac-config/)
 
 ## 參考資料
 
